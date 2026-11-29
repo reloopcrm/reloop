@@ -55,7 +55,7 @@ import { Spinner } from "@crm/ui/components/spinner";
 import { StatusIndicator } from "@crm/ui/components/status-indicator";
 import { Switch } from "@crm/ui/components/switch";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { type ComponentProps, useId, useState } from "react";
+import { type ComponentProps, type ReactNode, useId, useState } from "react";
 import { toast } from "sonner";
 import { LocalRelativeTime } from "@/components/local-date-time";
 import { useLocale, useT } from "@/lib/i18n/client";
@@ -150,7 +150,13 @@ function AddMailboxButton(props: ComponentProps<typeof Button>) {
 	);
 }
 
-function AddMailboxSheet({ onAdded }: { onAdded: () => Promise<void> }) {
+function AddMailboxSheet({
+	onAdded,
+	access,
+}: {
+	onAdded: () => Promise<void>;
+	access?: ReactNode;
+}) {
 	const t = useT();
 	const locale = useLocale();
 	const trpc = useTRPC();
@@ -260,6 +266,8 @@ function AddMailboxSheet({ onAdded }: { onAdded: () => Promise<void> }) {
 					}}
 				>
 					<FieldGroup>
+						{access}
+
 						<Field>
 							<FieldLabel htmlFor={presetId}>{t("Provider")}</FieldLabel>
 							<Select
@@ -655,7 +663,13 @@ function AccountCard({ account }: { account: ImapAccount }) {
 	);
 }
 
-export function ImapConnection({ slug: _slug }: { slug: string }) {
+export function ImapConnection({
+	slug: _slug,
+	access,
+}: {
+	slug: string;
+	access?: ReactNode;
+}) {
 	const t = useT();
 	const trpc = useTRPC();
 	const cache = useCrmCache();
@@ -688,7 +702,7 @@ export function ImapConnection({ slug: _slug }: { slug: string }) {
 						)}
 					</p>
 				</div>
-				<AddMailboxSheet onAdded={() => cache.imap()} />
+				<AddMailboxSheet onAdded={() => cache.imap()} access={access} />
 			</header>
 
 			{accounts.length === 0 ? (
@@ -710,6 +724,7 @@ export function ImapConnection({ slug: _slug }: { slug: string }) {
 							)}
 						</CardDescription>
 					</CardHeader>
+					{access ? <CardContent>{access}</CardContent> : null}
 				</Card>
 			) : (
 				<div className="flex flex-col gap-3">

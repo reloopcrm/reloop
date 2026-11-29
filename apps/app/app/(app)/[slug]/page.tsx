@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { ConnectMailbox } from "@/components/connect-mailbox";
+import { MailboxAccess } from "@/components/mailbox-access";
 import {
 	PageShell,
 	PageShellActions,
@@ -14,6 +15,7 @@ import { getT } from "@/lib/i18n/server";
 import { hasRecordsToShow } from "@/lib/mailbox-connection";
 import { CONNECTIONS_PATH } from "@/lib/onboarding";
 import { requireSession } from "@/lib/session";
+import { securityUrl } from "@/lib/site-links";
 import { HydrateClient } from "@/lib/trpc/hydrate";
 import { getServerQueryClient, getServerTrpc } from "@/lib/trpc/server";
 import { workspaceUrl } from "@/lib/workspace-url";
@@ -70,6 +72,7 @@ export default async function OverviewPage({
 				<ConnectMailbox
 					connected={connected}
 					href={workspaceUrl(slug, CONNECTIONS_PATH)}
+					access={<MailboxAccess provider="any" securityHref={securityUrl()} />}
 				>
 					<LoadSampleData />
 				</ConnectMailbox>

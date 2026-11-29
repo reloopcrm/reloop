@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "bun:test";
-import { WORKSPACE_ID } from "@crm/auth";
+import { GMAIL_SCOPE, GOOGLE_PROVIDER_ID, WORKSPACE_ID } from "@crm/auth";
 import { db } from "@crm/db";
 import type { Locale } from "@crm/db/locale";
 import { z } from "zod";
@@ -14,6 +14,7 @@ import {
 	removeDemoData,
 	seedDemoData,
 } from "../src/demo/demo-data";
+import { countMailboxes } from "../src/mailbox/sync-state.service";
 import { TEST_TIMEOUT } from "./timeouts";
 
 const suffix = process.env.TEST_RUN_ID ?? "sample-data-spec";
@@ -206,6 +207,39 @@ describe("the sample data", () => {
 		expect(await hasDemoData(db)).toBe(false);
 
 		await db.company.deleteMany({ where: { id: realCompanyId } });
+	});
+
+	it("reports no mailbox for an unfinished connection, and one once the grant exists", async () => {
+		const accountId = `${suffix}-google-account`;
+
+		expect(await countMailboxes(db)).toBe(0);
+
+		const row = await db.mailboxSync.create({
+			data: { userId: ownerId, source: "gmail" },
+		});
+
+		try {
+			expect(await service.status(ownerId)).toMatchObject({
+				mailboxConnected: false,
+			});
+
+			await db.account.create({
+				data: {
+					id: accountId,
+					accountId,
+					providerId: GOOGLE_PROVIDER_ID,
+					userId: ownerId,
+					scope: GMAIL_SCOPE,
+				},
+			});
+
+			expect(await service.status(ownerId)).toMatchObject({
+				mailboxConnected: true,
+			});
+		} finally {
+			await db.account.deleteMany({ where: { id: accountId } });
+			await db.mailboxSync.deleteMany({ where: { id: row.id } });
+		}
 	});
 
 	it("queues no agent work on a sample record, and still queues on a real one", async () => {

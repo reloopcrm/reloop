@@ -65,6 +65,7 @@ export async function LandingShell({
 	const legalLinks: SiteLink[] = [
 		{ href: marketingUrl("/contact"), label: t("Contact") },
 		{ href: marketingUrl("/privacy"), label: t("Privacy") },
+		{ href: marketingUrl("/security"), label: t("Security") },
 		...(getImprint()
 			? [{ href: marketingUrl("/imprint"), label: t("Imprint") }]
 			: []),

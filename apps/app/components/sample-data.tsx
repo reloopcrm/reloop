@@ -22,6 +22,7 @@ import {
 } from "@crm/ui/components/async-action";
 import { Button } from "@crm/ui/components/button";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -121,7 +122,11 @@ export function LoadSampleData() {
 	);
 }
 
-export function SampleDataBanner() {
+export function SampleDataBanner({
+	connectHref = null,
+}: {
+	connectHref?: string | null;
+}) {
 	const t = useT();
 	const trpc = useTRPC();
 	const cache = useCrmCache();
@@ -146,6 +151,8 @@ export function SampleDataBanner() {
 
 	if (!status.data?.present) return null;
 
+	const connect = status.data.mailboxConnected ? null : connectHref;
+
 	return (
 		<div className="px-4 pt-4 md:px-(--spacing-page-inline) md:pt-(--spacing-page-top)">
 			<Alert size="banner">
@@ -155,16 +162,26 @@ export function SampleDataBanner() {
 					{t(
 						"The companies, people, deals and mail here are made up. They count in every total, so remove them before you read a number as real.",
 					)}
+					{connect ? (
+						<> {t("Connect a mailbox to see your own customers here.")}</>
+					) : null}
 				</AlertDescription>
-				{status.data.canManage ? (
+				{connect || status.data.canManage ? (
 					<AlertAction>
-						<Button
-							variant="outline"
-							disabled={removeAction.pending}
-							onClick={() => setConfirming(true)}
-						>
-							{t("Remove sample data")}
-						</Button>
+						{connect ? (
+							<Button asChild variant="link">
+								<Link href={connect}>{t("Connect a mailbox")}</Link>
+							</Button>
+						) : null}
+						{status.data.canManage ? (
+							<Button
+								variant="outline"
+								disabled={removeAction.pending}
+								onClick={() => setConfirming(true)}
+							>
+								{t("Remove sample data")}
+							</Button>
+						) : null}
 					</AlertAction>
 				) : null}
 			</Alert>

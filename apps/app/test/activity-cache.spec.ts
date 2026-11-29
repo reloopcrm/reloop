@@ -76,3 +76,22 @@ describe("a changed activity", () => {
 		expect(invalidated).not.toContain("reactivation.nextPerson");
 	});
 });
+
+describe("a changed mailbox connection", () => {
+	for (const provider of ["google", "microsoft", "imap"] as const) {
+		it(`refreshes the sample data banner after ${provider} changes`, async () => {
+			invalidated.length = 0;
+			await useCrmCache()[provider]();
+
+			expect(invalidated).toContain(`${provider}.status`);
+			expect(invalidated).toContain("sampleData.status");
+		});
+
+		it(`refreshes it for ${provider} when only the record is awaited`, async () => {
+			invalidated.length = 0;
+			await useCrmCache()[provider]({ settle: "record" });
+
+			expect(invalidated).toContain("sampleData.status");
+		});
+	}
+});

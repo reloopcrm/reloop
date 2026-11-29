@@ -12,6 +12,7 @@ const DASHES = /[‒–—―]/;
 const TRUST_PAGES = [
 	{ path: "/contact", file: "app/(landing)/contact/page.tsx", indexed: false },
 	{ path: "/privacy", file: "app/(landing)/privacy/page.tsx", indexed: false },
+	{ path: "/security", file: "app/(landing)/security/page.tsx", indexed: true },
 	...MARKETING_NAV.company.map((link) => ({
 		path: link.path,
 		file: `app/(landing)${link.path}/page.tsx`,

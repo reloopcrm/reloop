@@ -1,4 +1,7 @@
-import { Suspense } from "react";
+import type { MailboxProviderId } from "@crm/auth/scopes";
+import { type ReactNode, Suspense } from "react";
+import { MailboxAccess } from "@/components/mailbox-access";
+import { securityUrl } from "@/lib/site-links";
 import { ConnectionPage, ConnectionPageLoading } from "./connection-page";
 import { reconnectedOf } from "./mailbox-link";
 
@@ -9,9 +12,10 @@ type OAuthConnectionPageProps = {
 		slug: string;
 		connectError?: string;
 		reconnected?: boolean;
+		access?: ReactNode;
 	}>;
 	params: Promise<{ slug: string }>;
-	provider: string;
+	provider: MailboxProviderId;
 	searchParams: Promise<ConnectionQuery>;
 };
 
@@ -38,6 +42,9 @@ async function OAuthConnectionPageContent({
 	return (
 		<ConnectionPage>
 			<Connection
+				access={
+					<MailboxAccess provider={provider} securityHref={securityUrl()} />
+				}
 				connectError={connectErrorOf(query, provider)}
 				reconnected={reconnectedOf(query, provider)}
 				slug={slug}

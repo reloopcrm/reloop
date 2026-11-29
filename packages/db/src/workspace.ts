@@ -34,6 +34,7 @@ export const RESERVED_SLUGS: readonly string[] = [
 	"opengraph-image",
 	"paused",
 	"privacy",
+	"security",
 	"settings",
 	"sign-in",
 	"t",

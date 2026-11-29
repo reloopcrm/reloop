@@ -3,6 +3,7 @@ import { Alert, AlertTitle } from "@crm/ui/components/alert";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthHeading, AuthShell } from "@/components/auth-shell";
+import { MailboxAccess } from "@/components/mailbox-access";
 import {
 	GRANT_ACCESS_COPY,
 	GRANT_ACCESS_COPY_BOTH,
@@ -10,6 +11,7 @@ import {
 } from "@/lib/grant-access-copy";
 import { getT } from "@/lib/i18n/server";
 import { requireSession, signInAccounts } from "@/lib/session";
+import { securityUrl } from "@/lib/site-links";
 import { GrantAccess } from "./grant-access";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -55,9 +57,11 @@ export default async function GrantAccessPage({
 
 			<GrantAccess providers={providers} />
 
+			<MailboxAccess provider={only ?? "any"} securityHref={securityUrl()} />
+
 			<p className="text-pretty text-muted-foreground text-sm/5">
 				{t(
-					"Only conversations with companies in the CRM are stored. Personal mail is discarded.",
+					"Only conversations with companies or contacts in the CRM are stored. Personal mail is discarded.",
 				)}
 			</p>
 		</AuthShell>

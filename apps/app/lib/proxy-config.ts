@@ -14,7 +14,7 @@ export const PROXY = {
 		"/llms.txt",
 		"/.well-known",
 	],
-	marketing: ["/contact", "/privacy", "/imprint"],
+	marketing: ["/contact", "/privacy", "/security", "/imprint"],
 	cloudOnly: ["/sign-in", "/get-started"],
 	ungated: ["/grant-access", "/eve", "/paused", "/consent"],
 	sections: ["/companies", "/contacts", "/deals", "/win-back", "/settings"],

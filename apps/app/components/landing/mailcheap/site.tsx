@@ -23,6 +23,7 @@ export function siteLinks(t: Translate): SiteLinks {
 		contact: page("contact", t("Contact")),
 		imprint: page("imprint", t("Imprint")),
 		privacy: page("privacy", t("Privacy")),
+		security: page("security", t("Security")),
 		signIn: { href: signInUrl(), label: t("Sign in") },
 		github: { href: REPO_URL, label: LANDING.brands.github, external: true },
 		releases: { href: LANDING.releases, label: t("Releases"), external: true },
@@ -33,6 +34,7 @@ export function legalLinks(links: SiteLinks): SiteLink[] {
 	return [
 		links.contact,
 		links.privacy,
+		links.security,
 		...(getImprint() ? [links.imprint] : []),
 	];
 }

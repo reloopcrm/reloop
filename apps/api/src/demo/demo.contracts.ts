@@ -9,6 +9,7 @@ export const sampleDataStatusOutput = z.object({
 	present: z.boolean(),
 	canManage: z.boolean(),
 	loadable: z.boolean(),
+	mailboxConnected: z.boolean(),
 });
 
 export type SampleDataStatus = z.infer<typeof sampleDataStatusOutput>;

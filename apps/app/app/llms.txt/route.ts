@@ -42,6 +42,11 @@ const PAGES: readonly Entry[] = [
 		path: "/privacy",
 		note: "What this website collects, what a Reloop CRM install collects, and how to switch it off.",
 	},
+	{
+		title: "Security",
+		path: "/security",
+		note: "The exact permissions Reloop CRM asks for on your mailbox, how the access is stored, and how you take it back.",
+	},
 ];
 
 const SOURCE: readonly Entry[] = [

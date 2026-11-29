@@ -1,6 +1,8 @@
 import type { PlanPurchase } from "@crm/db/cloud/contract";
 import { HOSTED_ROUTES } from "@/cloud/slots.data";
 import { PRICING } from "@/components/signup/config";
+import { isMarketing } from "@/lib/env";
+import { SECURITY_PATH } from "@/lib/mailbox-access";
 
 const SIGN_IN_PATH = "/sign-in";
 
@@ -46,4 +48,11 @@ export function signInUrl(): string {
 
 export function marketingUrl(path: string): string {
 	return `${siteUrl() ?? ""}${path}`;
+}
+
+export function securityUrl(): string | null {
+	const site = siteUrl();
+	if (site) return `${site}${SECURITY_PATH}`;
+
+	return isMarketing() ? SECURITY_PATH : null;
 }

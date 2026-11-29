@@ -278,7 +278,7 @@ export function useCrmCache(): CrmCache {
 
 		google: (options) =>
 			run(
-				[trpc.google.status.queryKey()],
+				[trpc.google.status.queryKey(), trpc.sampleData.status.queryKey()],
 				[
 					...activityKeys(),
 					...listKeys(),
@@ -291,7 +291,7 @@ export function useCrmCache(): CrmCache {
 
 		microsoft: (options) =>
 			run(
-				[trpc.microsoft.status.queryKey()],
+				[trpc.microsoft.status.queryKey(), trpc.sampleData.status.queryKey()],
 				[
 					...activityKeys(),
 					...listKeys(),
@@ -319,7 +319,7 @@ export function useCrmCache(): CrmCache {
 
 		imap: (options) =>
 			run(
-				[trpc.imap.status.queryKey()],
+				[trpc.imap.status.queryKey(), trpc.sampleData.status.queryKey()],
 				[
 					...activityKeys(),
 					...listKeys(),

@@ -25,12 +25,6 @@ const hasOwnRecordsHere = cache(
 		(await inScope(() => hasOwnRecords(db, { mailThreads: false }))) ?? false,
 );
 
-export const mailboxStillMissing = cache(async (): Promise<boolean> => {
-	if (demoOffered()) return false;
-
-	return !(await hasMailboxConnection());
-});
-
 export const hasMailboxRecords = cache(async (): Promise<boolean> => {
 	if (demoOffered()) return true;
 	if (await hasMailboxConnection()) return true;

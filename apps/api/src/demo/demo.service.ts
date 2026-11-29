@@ -9,6 +9,7 @@ import {
 } from "@nestjs/common";
 import { z } from "zod";
 import { InjectDatabase } from "../database/database.constants";
+import { countMailboxes } from "../mailbox/sync-state.service";
 import { DEMO_DATA } from "./demo.config";
 import type { SampleDataResult, SampleDataStatus } from "./demo.contracts";
 import {
@@ -33,15 +34,17 @@ export class DemoService {
 	constructor(@InjectDatabase() private readonly db: Db) {}
 
 	async status(userId: string): Promise<SampleDataStatus> {
-		const [present, canManage] = await Promise.all([
+		const [present, canManage, mailboxes] = await Promise.all([
 			hasDemoData(this.db),
 			this.mayManage(userId),
+			countMailboxes(this.db),
 		]);
 
 		return {
 			present,
 			canManage,
 			loadable: canManage && !present && !(await this.hasOwnData()),
+			mailboxConnected: mailboxes > 0,
 		};
 	}
 

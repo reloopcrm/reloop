@@ -3,9 +3,19 @@ import { GlobalRegistrator } from "@happy-dom/global-registrator";
 
 GlobalRegistrator.register();
 
-type Status = { present: boolean; canManage: boolean; loadable: boolean };
+type Status = {
+	present: boolean;
+	canManage: boolean;
+	loadable: boolean;
+	mailboxConnected: boolean;
+};
 
-let status: Status = { present: false, canManage: true, loadable: true };
+let status: Status = {
+	present: false,
+	canManage: true,
+	loadable: true,
+	mailboxConnected: false,
+};
 
 const sonner = { ...(await import("sonner")) };
 const navigation = { ...(await import("next/navigation")) };
@@ -66,12 +76,24 @@ function markupOf(next: Status, node: React.ReactNode): string {
 	);
 }
 
-const ABSENT: Status = { present: false, canManage: true, loadable: true };
-const PRESENT: Status = { present: true, canManage: true, loadable: false };
+const ABSENT: Status = {
+	present: false,
+	canManage: true,
+	loadable: true,
+	mailboxConnected: false,
+};
+const PRESENT: Status = {
+	present: true,
+	canManage: true,
+	loadable: false,
+	mailboxConnected: false,
+};
+const PRESENT_WITH_MAILBOX: Status = { ...PRESENT, mailboxConnected: true };
 const PRESENT_FOR_MEMBER: Status = {
 	present: true,
 	canManage: false,
 	loadable: false,
+	mailboxConnected: false,
 };
 
 describe("the sample data banner", () => {
@@ -125,7 +147,17 @@ describe("the mailbox link in the sample data banner", () => {
 		expect(markup).not.toContain("Remove sample data");
 	});
 
-	it("is gone once a mailbox is connected", () => {
+	it("is gone once the status reports a connected mailbox", () => {
+		const markup = markupOf(
+			PRESENT_WITH_MAILBOX,
+			createElement(SampleDataBanner, { connectHref: CONNECTIONS }),
+		);
+
+		expect(markup).not.toContain("Connect a mailbox");
+		expect(markup).toContain("Remove sample data");
+	});
+
+	it("is gone where the install offers no link", () => {
 		const markup = markupOf(
 			PRESENT,
 			createElement(SampleDataBanner, { connectHref: null }),

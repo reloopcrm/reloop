@@ -151,6 +151,8 @@ export function SampleDataBanner({
 
 	if (!status.data?.present) return null;
 
+	const connect = status.data.mailboxConnected ? null : connectHref;
+
 	return (
 		<div className="px-4 pt-4 md:px-(--spacing-page-inline) md:pt-(--spacing-page-top)">
 			<Alert size="banner">
@@ -160,15 +162,15 @@ export function SampleDataBanner({
 					{t(
 						"The companies, people, deals and mail here are made up. They count in every total, so remove them before you read a number as real.",
 					)}
-					{connectHref ? (
+					{connect ? (
 						<> {t("Connect a mailbox to see your own customers here.")}</>
 					) : null}
 				</AlertDescription>
-				{connectHref || status.data.canManage ? (
+				{connect || status.data.canManage ? (
 					<AlertAction>
-						{connectHref ? (
+						{connect ? (
 							<Button asChild variant="link">
-								<Link href={connectHref}>{t("Connect a mailbox")}</Link>
+								<Link href={connect}>{t("Connect a mailbox")}</Link>
 							</Button>
 						) : null}
 						{status.data.canManage ? (

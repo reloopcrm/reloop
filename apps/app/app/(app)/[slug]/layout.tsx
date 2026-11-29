@@ -19,7 +19,6 @@ import { DemoTour } from "@/components/demo/demo-tour";
 import { MobileNavProvider } from "@/components/mobile-nav";
 import { SampleDataBanner } from "@/components/sample-data";
 import { UpdateBanner } from "@/components/update-banner";
-import { mailboxStillMissing } from "@/lib/mailbox-connection";
 import { CONNECTIONS_PATH } from "@/lib/onboarding";
 import { demoOffered, managedInstall } from "@/lib/operator";
 import {
@@ -97,15 +96,11 @@ async function SampleDataNotice({
 	params,
 }: Pick<LayoutProps<"/[slug]">, "params">) {
 	await connection();
-	const [, { slug }, missing] = await Promise.all([
-		requireSession(),
-		params,
-		mailboxStillMissing(),
-	]);
+	const [, { slug }] = await Promise.all([requireSession(), params]);
 
 	return (
 		<SampleDataBanner
-			connectHref={missing ? workspaceUrl(slug, CONNECTIONS_PATH) : null}
+			connectHref={demoOffered() ? null : workspaceUrl(slug, CONNECTIONS_PATH)}
 		/>
 	);
 }

@@ -211,8 +211,12 @@ and its sheet, and `/grant-access` all render it. A new connect prompt renders i
   land on the workspace.
 - **Sample data must not hide the way to a mailbox.** Once the sample rows are
   in, the empty state is gone, so `SampleDataBanner` carries the "Connect a
-  mailbox" text link while `mailboxStillMissing()` is true. It leads to the
-  connections index, where the block stands.
+  mailbox" text link until `sampleData.status` reports `mailboxConnected`. The
+  API answers with `countMailboxes`, so a Gmail or Outlook row without a grant
+  does not count and an IMAP account does. The `google`, `microsoft` and `imap`
+  cache helpers invalidate that query, so the link follows an added or removed
+  mailbox without a reload. It leads to the connections index, where the block
+  stands.
 - **`/security` links into the source.** `apps/app/lib/security-sources.ts` names
   the file, the line and the text that line holds, and
   `apps/app/test/security-sources.spec.ts` fails when a line moves. Fix the line

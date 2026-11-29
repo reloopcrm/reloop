@@ -194,8 +194,8 @@ A stranger decides at the connect button, so the facts stand beside it.
 `MailboxAccess` (`apps/app/components/mailbox-access.tsx`) renders the block and
 `apps/app/lib/mailbox-access.ts` holds every line, one list per provider and one
 for a prompt that names none. The empty state on Overview and Win back, the
-Google and Microsoft connect cards, the IMAP page and its sheet, and
-`/grant-access` all render it. A new connect prompt renders it too.
+empty connections index, the Google and Microsoft connect cards, the IMAP page
+and its sheet, and `/grant-access` all render it. A new connect prompt renders it too.
 
 - **A line states what the code does, and nothing more.** Google and Microsoft
   enforce read only through the scope, so those lists say "cannot". IMAP holds a

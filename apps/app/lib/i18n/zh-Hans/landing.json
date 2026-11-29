@@ -29,7 +29,7 @@
 	"This CRM reads your mail and calendar so meetings and email threads show up on the right company. It is read-only. Nothing is ever sent on your behalf.": "这个 CRM 读取你的邮件和日历，让会议和邮件往来出现在正确的公司下。只读权限。绝不会以你的名义发送任何东西。",
 	"Grant access": "授予访问权限",
 	"Could not reach the provider.": "无法连接提供方。",
-	"Only conversations with companies in the CRM are stored. Personal mail is discarded.": "只保存与 CRM 里公司的往来。私人邮件直接丢弃。",
+	"Only conversations with companies or contacts in the CRM are stored. Personal mail is discarded.": "只保存与 CRM 里公司或联系人的往来。私人邮件直接丢弃。",
 	"Set up": "设置",
 	"Tell us about your company": "介绍一下你的公司",
 	"The name is what the CRM calls you. The website is how the agent learns what you sell.": "名称是 CRM 对你的称呼，网站让智能体了解你卖什么。",

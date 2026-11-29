@@ -32,6 +32,15 @@ describe("MailboxAccess", () => {
 		});
 	}
 
+	it("shows no link where the security page is not served", () => {
+		const markup = renderToStaticMarkup(
+			<MailboxAccess provider="any" securityHref={null} />,
+		);
+
+		expect(markup).not.toContain("<a ");
+		expect(text(markup)).toContain(MAILBOX_ACCESS.title);
+	});
+
 	it("names the calendar wherever Google is asked", () => {
 		for (const provider of ["any", "google"] as const)
 			expect(MAILBOX_ACCESS.lines[provider].join(" ")).toContain("calendar");

@@ -29,7 +29,7 @@
 	"This CRM reads your mail and calendar so meetings and email threads show up on the right company. It is read-only. Nothing is ever sent on your behalf.": "Bu CRM, toplantılar ve e-posta yazışmaları doğru şirkette görünsün diye postanı ve takvimini okur. Sadece okur. Senin adına asla bir şey gönderilmez.",
 	"Grant access": "Erişim ver",
 	"Could not reach the provider.": "Sağlayıcıya ulaşılamadı.",
-	"Only conversations with companies in the CRM are stored. Personal mail is discarded.": "Sadece CRM'deki şirketlerle olan yazışmalar saklanır. Kişisel posta atılır.",
+	"Only conversations with companies or contacts in the CRM are stored. Personal mail is discarded.": "Sadece CRM'deki şirketler veya kişilerle olan yazışmalar saklanır. Kişisel posta atılır.",
 	"Set up": "Kur",
 	"Tell us about your company": "Bize şirketini anlat",
 	"The name is what the CRM calls you. The website is how the agent learns what you sell.": "İsim, CRM'in sana nasıl seslendiğidir. Web sitesinden ise agent ne sattığını öğrenir.",

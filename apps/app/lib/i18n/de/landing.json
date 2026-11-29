@@ -29,7 +29,7 @@
 	"This CRM reads your mail and calendar so meetings and email threads show up on the right company. It is read-only. Nothing is ever sent on your behalf.": "Dieses CRM liest deine Post und deinen Kalender. So erscheinen Termine und E-Mail-Verläufe bei der richtigen Firma. Der Zugriff ist nur lesend. In deinem Namen wird nie etwas gesendet.",
 	"Grant access": "Zugriff erlauben",
 	"Could not reach the provider.": "Der Anbieter war nicht erreichbar.",
-	"Only conversations with companies in the CRM are stored. Personal mail is discarded.": "Gespeichert werden nur Unterhaltungen mit Firmen aus dem CRM. Private Post wird verworfen.",
+	"Only conversations with companies or contacts in the CRM are stored. Personal mail is discarded.": "Gespeichert werden nur Unterhaltungen mit Firmen oder Kontakten aus dem CRM. Private Post wird verworfen.",
 	"Set up": "Einrichten",
 	"Tell us about your company": "Erzähl uns von deiner Firma",
 	"The name is what the CRM calls you. The website is how the agent learns what you sell.": "Mit dem Namen spricht dich das CRM an. Über die Webseite lernt der Agent, was du verkaufst.",

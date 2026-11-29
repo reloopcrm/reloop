@@ -142,7 +142,7 @@ function ConnectGoogle({
 				</CardTitle>
 				<CardDescription>
 					{t(
-						"Read-only Gmail and Calendar. Only conversations with companies in the CRM are stored.",
+						"Read-only Gmail and Calendar. Only conversations with companies or contacts in the CRM are stored.",
 					)}{" "}
 					{t(
 						"Imported email is visible to every member of this workspace. Connect only a mailbox approved for team access.",

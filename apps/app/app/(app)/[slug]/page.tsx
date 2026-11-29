@@ -12,11 +12,10 @@ import {
 } from "@/components/page-shell";
 import { LoadSampleData } from "@/components/sample-data";
 import { getT } from "@/lib/i18n/server";
-import { SECURITY_PATH } from "@/lib/mailbox-access";
 import { hasRecordsToShow } from "@/lib/mailbox-connection";
 import { CONNECTIONS_PATH } from "@/lib/onboarding";
 import { requireSession } from "@/lib/session";
-import { marketingUrl } from "@/lib/site-links";
+import { securityUrl } from "@/lib/site-links";
 import { HydrateClient } from "@/lib/trpc/hydrate";
 import { getServerQueryClient, getServerTrpc } from "@/lib/trpc/server";
 import { workspaceUrl } from "@/lib/workspace-url";
@@ -73,12 +72,7 @@ export default async function OverviewPage({
 				<ConnectMailbox
 					connected={connected}
 					href={workspaceUrl(slug, CONNECTIONS_PATH)}
-					access={
-						<MailboxAccess
-							provider="any"
-							securityHref={marketingUrl(SECURITY_PATH)}
-						/>
-					}
+					access={<MailboxAccess provider="any" securityHref={securityUrl()} />}
 				>
 					<LoadSampleData />
 				</ConnectMailbox>

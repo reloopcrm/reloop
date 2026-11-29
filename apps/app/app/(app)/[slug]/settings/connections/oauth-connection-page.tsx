@@ -1,8 +1,7 @@
 import type { MailboxProviderId } from "@crm/auth/scopes";
 import { type ReactNode, Suspense } from "react";
 import { MailboxAccess } from "@/components/mailbox-access";
-import { SECURITY_PATH } from "@/lib/mailbox-access";
-import { marketingUrl } from "@/lib/site-links";
+import { securityUrl } from "@/lib/site-links";
 import { ConnectionPage, ConnectionPageLoading } from "./connection-page";
 import { reconnectedOf } from "./mailbox-link";
 
@@ -44,10 +43,7 @@ async function OAuthConnectionPageContent({
 		<ConnectionPage>
 			<Connection
 				access={
-					<MailboxAccess
-						provider={provider}
-						securityHref={marketingUrl(SECURITY_PATH)}
-					/>
+					<MailboxAccess provider={provider} securityHref={securityUrl()} />
 				}
 				connectError={connectErrorOf(query, provider)}
 				reconnected={reconnectedOf(query, provider)}

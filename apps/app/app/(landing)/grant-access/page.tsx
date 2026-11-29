@@ -10,9 +10,8 @@ import {
 	grantAccessNotice,
 } from "@/lib/grant-access-copy";
 import { getT } from "@/lib/i18n/server";
-import { SECURITY_PATH } from "@/lib/mailbox-access";
 import { requireSession, signInAccounts } from "@/lib/session";
-import { marketingUrl } from "@/lib/site-links";
+import { securityUrl } from "@/lib/site-links";
 import { GrantAccess } from "./grant-access";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,14 +57,11 @@ export default async function GrantAccessPage({
 
 			<GrantAccess providers={providers} />
 
-			<MailboxAccess
-				provider={only ?? "any"}
-				securityHref={marketingUrl(SECURITY_PATH)}
-			/>
+			<MailboxAccess provider={only ?? "any"} securityHref={securityUrl()} />
 
 			<p className="text-pretty text-muted-foreground text-sm/5">
 				{t(
-					"Only conversations with companies in the CRM are stored. Personal mail is discarded.",
+					"Only conversations with companies or contacts in the CRM are stored. Personal mail is discarded.",
 				)}
 			</p>
 		</AuthShell>

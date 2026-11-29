@@ -203,9 +203,16 @@ and its sheet, and `/grant-access` all render it. A new connect prompt renders i
 - **Disconnect and delete are two actions.** Revoke keeps what is already filed.
   Google is revoked at Google, Microsoft tokens are only deleted here, and the
   delete button exists only while the mailbox is connected. The lines say so.
-- **The server page builds the link.** The block takes `securityHref` from
-  `marketingUrl(SECURITY_PATH)`, because the public site and the app can live on
-  two hosts.
+- **The server page builds the link, and only where the page is served.** The
+  block takes `securityHref` from `securityUrl()` (`apps/app/lib/site-links.ts`).
+  It is the public site when `RELOOP_SITE_URL` is set, this host when
+  `IS_MARKETING` is on, and `null` on an install that serves no public pages.
+  With `null` the block shows its lines and no link, because `/security` would
+  land on the workspace.
+- **Sample data must not hide the way to a mailbox.** Once the sample rows are
+  in, the empty state is gone, so `SampleDataBanner` carries the "Connect a
+  mailbox" text link while `mailboxStillMissing()` is true. It leads to the
+  connections index, where the block stands.
 - **`/security` links into the source.** `apps/app/lib/security-sources.ts` names
   the file, the line and the text that line holds, and
   `apps/app/test/security-sources.spec.ts` fails when a line moves. Fix the line

@@ -97,6 +97,54 @@ describe("the sample data banner", () => {
 	});
 });
 
+describe("the mailbox link in the sample data banner", () => {
+	const CONNECTIONS = "/acme/settings/connections";
+
+	it("offers a mailbox while none is connected, as a text link beside the one button", () => {
+		const markup = markupOf(
+			PRESENT,
+			createElement(SampleDataBanner, { connectHref: CONNECTIONS }),
+		);
+
+		expect(markup).toContain("Connect a mailbox");
+		expect(markup).toContain(`href="${CONNECTIONS}"`);
+		expect(markup).toContain(
+			"Connect a mailbox to see your own customers here.",
+		);
+		expect(markup.match(/data-variant="link"/g) ?? []).toHaveLength(1);
+		expect(markup).not.toContain('data-variant="default"');
+	});
+
+	it("offers it to a member too, who has no remove button", () => {
+		const markup = markupOf(
+			PRESENT_FOR_MEMBER,
+			createElement(SampleDataBanner, { connectHref: CONNECTIONS }),
+		);
+
+		expect(markup).toContain(`href="${CONNECTIONS}"`);
+		expect(markup).not.toContain("Remove sample data");
+	});
+
+	it("is gone once a mailbox is connected", () => {
+		const markup = markupOf(
+			PRESENT,
+			createElement(SampleDataBanner, { connectHref: null }),
+		);
+
+		expect(markup).not.toContain("Connect a mailbox");
+		expect(markup).toContain("Remove sample data");
+	});
+
+	it("shows nothing without sample data, whatever the link says", () => {
+		expect(
+			markupOf(
+				ABSENT,
+				createElement(SampleDataBanner, { connectHref: CONNECTIONS }),
+			),
+		).toBe("");
+	});
+});
+
 describe("the load button", () => {
 	it("offers an owner of an empty CRM the sample data", () => {
 		expect(markupOf(ABSENT, createElement(LoadSampleData))).toContain(

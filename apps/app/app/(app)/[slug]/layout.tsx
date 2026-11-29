@@ -19,6 +19,8 @@ import { DemoTour } from "@/components/demo/demo-tour";
 import { MobileNavProvider } from "@/components/mobile-nav";
 import { SampleDataBanner } from "@/components/sample-data";
 import { UpdateBanner } from "@/components/update-banner";
+import { mailboxStillMissing } from "@/lib/mailbox-connection";
+import { CONNECTIONS_PATH } from "@/lib/onboarding";
 import { demoOffered, managedInstall } from "@/lib/operator";
 import {
 	requireMailboxAccess,
@@ -28,6 +30,7 @@ import {
 import { HydrateClient } from "@/lib/trpc/hydrate";
 import { getServerQueryClient, getServerTrpc } from "@/lib/trpc/server";
 import { workspaceLabel } from "@/lib/workspace-label";
+import { workspaceUrl } from "@/lib/workspace-url";
 
 export async function generateMetadata(): Promise<Metadata> {
 	await connection();
@@ -61,7 +64,9 @@ export default function AppLayout({
 						<CheckoutNotice />
 					</Suspense>
 
-					<SampleDataBanner />
+					<Suspense fallback={<SampleDataBanner />}>
+						<SampleDataNotice params={params} />
+					</Suspense>
 
 					<div className="flex min-h-0 flex-1">{children}</div>
 				</div>
@@ -85,6 +90,23 @@ export default function AppLayout({
 				) : null}
 			</div>
 		</MobileNavProvider>
+	);
+}
+
+async function SampleDataNotice({
+	params,
+}: Pick<LayoutProps<"/[slug]">, "params">) {
+	await connection();
+	const [, { slug }, missing] = await Promise.all([
+		requireSession(),
+		params,
+		mailboxStillMissing(),
+	]);
+
+	return (
+		<SampleDataBanner
+			connectHref={missing ? workspaceUrl(slug, CONNECTIONS_PATH) : null}
+		/>
 	);
 }
 

@@ -289,5 +289,6 @@
 	"No one can sign in yet: set ALLOWED_SIGN_IN in .env to your email domain (for example ALLOWED_SIGN_IN=\"acme.com\") and restart.": "Henüz kimse giriş yapamıyor: .env içinde ALLOWED_SIGN_IN değerini e-posta alan adına ayarla (örneğin ALLOWED_SIGN_IN=\"acme.com\") ve yeniden başlat.",
 	"Could not finish the connection. Start again from the assistant.": "Bağlantı tamamlanamadı. Asistandan yeniden başla.",
 	"Allow": "İzin ver",
-	"Deny": "Reddet"
+	"Deny": "Reddet",
+	"Connect a mailbox to see your own customers here.": "Burada kendi müşterilerini görmek için bir posta kutusu bağla."
 }

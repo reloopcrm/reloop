@@ -96,7 +96,7 @@ function ConnectMicrosoft({
 				</CardTitle>
 				<CardDescription>
 					{t(
-						"Read-only Outlook mail. Only conversations with companies in the CRM are stored.",
+						"Read-only Outlook mail. Only conversations with companies or contacts in the CRM are stored.",
 					)}{" "}
 					{t(
 						"Imported email is visible to every member of this workspace. Connect only a mailbox approved for team access.",

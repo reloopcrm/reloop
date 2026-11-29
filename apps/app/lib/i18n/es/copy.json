@@ -289,5 +289,6 @@
 	"No one can sign in yet: set ALLOWED_SIGN_IN in .env to your email domain (for example ALLOWED_SIGN_IN=\"acme.com\") and restart.": "Todavía nadie puede iniciar sesión: define ALLOWED_SIGN_IN en .env con el dominio de tu correo (por ejemplo ALLOWED_SIGN_IN=\"acme.com\") y reinicia.",
 	"Could not finish the connection. Start again from the assistant.": "No se pudo terminar la conexión. Empieza de nuevo desde el asistente.",
 	"Allow": "Permitir",
-	"Deny": "Rechazar"
+	"Deny": "Rechazar",
+	"Connect a mailbox to see your own customers here.": "Conecta un buzón para ver aquí a tus propios clientes."
 }

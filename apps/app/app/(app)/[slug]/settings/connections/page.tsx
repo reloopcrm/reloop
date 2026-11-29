@@ -13,9 +13,8 @@ import { MailboxAccess } from "@/components/mailbox-access";
 import type { Translate } from "@/lib/i18n/locale";
 import { getT } from "@/lib/i18n/server";
 import { type ImportProgress, importProgressOf } from "@/lib/import-progress";
-import { SECURITY_PATH } from "@/lib/mailbox-access";
 import { requireSession } from "@/lib/session";
-import { marketingUrl } from "@/lib/site-links";
+import { securityUrl } from "@/lib/site-links";
 import { getServerQueryClient, getServerTrpc } from "@/lib/trpc/server";
 import { AddConnectionDialog } from "./add-connection-dialog";
 import { ImportProgress as ImportProgressView } from "./import-history";
@@ -243,10 +242,7 @@ async function ConnectionsSettingsPageContent({
 						/>
 					</div>
 					<div className="px-(--spacing-block-inline)">
-						<MailboxAccess
-							provider="any"
-							securityHref={marketingUrl(SECURITY_PATH)}
-						/>
+						<MailboxAccess provider="any" securityHref={securityUrl()} />
 					</div>
 					<p className="px-(--spacing-block-inline) text-muted-foreground text-sm">
 						{t("Looking for something else?")}{" "}

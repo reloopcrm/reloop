@@ -11,6 +11,7 @@ const PAGES = [
 	...LANDING,
 	...MARKETING_SITEMAP.lead,
 	"/docs",
+	"/security",
 	...MARKETING_SITEMAP.rest,
 ];
 

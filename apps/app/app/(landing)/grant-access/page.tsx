@@ -3,13 +3,16 @@ import { Alert, AlertTitle } from "@crm/ui/components/alert";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthHeading, AuthShell } from "@/components/auth-shell";
+import { MailboxAccess } from "@/components/mailbox-access";
 import {
 	GRANT_ACCESS_COPY,
 	GRANT_ACCESS_COPY_BOTH,
 	grantAccessNotice,
 } from "@/lib/grant-access-copy";
 import { getT } from "@/lib/i18n/server";
+import { SECURITY_PATH } from "@/lib/mailbox-access";
 import { requireSession, signInAccounts } from "@/lib/session";
+import { marketingUrl } from "@/lib/site-links";
 import { GrantAccess } from "./grant-access";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -54,6 +57,11 @@ export default async function GrantAccessPage({
 			) : null}
 
 			<GrantAccess providers={providers} />
+
+			<MailboxAccess
+				provider={only ?? "any"}
+				securityHref={marketingUrl(SECURITY_PATH)}
+			/>
 
 			<p className="text-pretty text-muted-foreground text-sm/5">
 				{t(

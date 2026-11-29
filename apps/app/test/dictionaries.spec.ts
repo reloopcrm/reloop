@@ -42,6 +42,7 @@ import {
 } from "../lib/grant-access-copy";
 import { DICTIONARIES, DICTIONARY_MODULES } from "../lib/i18n/dictionaries";
 import { translator } from "../lib/i18n/locale";
+import { MAILBOX_ACCESS } from "../lib/mailbox-access";
 import {
 	SIGN_IN_ERROR_UNREACHABLE,
 	SIGN_IN_ERROR_WITH_CODE,
@@ -423,6 +424,9 @@ describe("the connection texts that reach t() through a variable", () => {
 		...SLACK_NEVER,
 		...SLACK_SUGGESTIONS.flat(),
 		...ALL_MAILBOX_RECONNECT_REASONS,
+		MAILBOX_ACCESS.title,
+		MAILBOX_ACCESS.link,
+		...Object.values(MAILBOX_ACCESS.lines).flat(),
 	];
 
 	for (const locale of translated)

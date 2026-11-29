@@ -7,6 +7,7 @@ export const LANDING = {
 		contact: "/contact",
 		imprint: "/imprint",
 		privacy: "/privacy",
+		security: "/security",
 		signIn: "/sign-in",
 	},
 	docs: { assistants: "ai-assistants" },

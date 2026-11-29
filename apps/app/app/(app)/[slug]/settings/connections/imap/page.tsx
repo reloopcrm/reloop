@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { MailboxAccess } from "@/components/mailbox-access";
 import { getT } from "@/lib/i18n/server";
+import { SECURITY_PATH } from "@/lib/mailbox-access";
 import { requireSession } from "@/lib/session";
+import { marketingUrl } from "@/lib/site-links";
 import { HydrateClient } from "@/lib/trpc/hydrate";
 import { getServerQueryClient, getServerTrpc } from "@/lib/trpc/server";
 import { ConnectionPage, ConnectionPageLoading } from "../connection-page";
@@ -36,7 +39,15 @@ async function ImapConnectionPageContent({
 	return (
 		<HydrateClient>
 			<ConnectionPage>
-				<ImapConnection slug={slug} />
+				<ImapConnection
+					slug={slug}
+					access={
+						<MailboxAccess
+							provider="imap"
+							securityHref={marketingUrl(SECURITY_PATH)}
+						/>
+					}
+				/>
 			</ConnectionPage>
 		</HydrateClient>
 	);

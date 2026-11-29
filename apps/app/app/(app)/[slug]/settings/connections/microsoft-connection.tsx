@@ -31,7 +31,7 @@ import { StatusIndicator } from "@crm/ui/components/status-indicator";
 import { Switch } from "@crm/ui/components/switch";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { toast } from "sonner";
 import { LocalRelativeTime } from "@/components/local-date-time";
 import { useErrorMessage, useT } from "@/lib/i18n/client";
@@ -65,9 +65,11 @@ const AUTO_CREATE = "Add the company and contact when you reply to someone new";
 function ConnectMicrosoft({
 	slug,
 	connectError,
+	access,
 }: {
 	slug: string;
 	connectError?: string;
+	access?: ReactNode;
 }) {
 	const t = useT();
 	const trpc = useTRPC();
@@ -142,6 +144,8 @@ function ConnectMicrosoft({
 					disabled={pending}
 					onChange={setHistory}
 				/>
+
+				{access}
 			</CardContent>
 		</Card>
 	);
@@ -151,10 +155,12 @@ export function MicrosoftConnection({
 	slug,
 	connectError,
 	reconnected = false,
+	access,
 }: {
 	slug: string;
 	connectError?: string;
 	reconnected?: boolean;
+	access?: ReactNode;
 }) {
 	const t = useT();
 	const errorMessage = useErrorMessage();
@@ -252,7 +258,11 @@ export function MicrosoftConnection({
 	if (!linked) {
 		return (
 			<>
-				<ConnectMicrosoft slug={slug} connectError={connectError} />
+				<ConnectMicrosoft
+					slug={slug}
+					connectError={connectError}
+					access={access}
+				/>
 				<OAuthAppCard provider="microsoft" />
 			</>
 		);

@@ -9,10 +9,13 @@ import { Loader } from "@crm/ui/components/loader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { MailboxAccess } from "@/components/mailbox-access";
 import type { Translate } from "@/lib/i18n/locale";
 import { getT } from "@/lib/i18n/server";
 import { type ImportProgress, importProgressOf } from "@/lib/import-progress";
+import { SECURITY_PATH } from "@/lib/mailbox-access";
 import { requireSession } from "@/lib/session";
+import { marketingUrl } from "@/lib/site-links";
 import { getServerQueryClient, getServerTrpc } from "@/lib/trpc/server";
 import { AddConnectionDialog } from "./add-connection-dialog";
 import { ImportProgress as ImportProgressView } from "./import-history";
@@ -237,6 +240,12 @@ async function ConnectionsSettingsPageContent({
 								"Connect ChatGPT, Claude or Claude Code to read your CRM",
 							)}
 							href={`/${slug}/settings/connections/ai`}
+						/>
+					</div>
+					<div className="px-(--spacing-block-inline)">
+						<MailboxAccess
+							provider="any"
+							securityHref={marketingUrl(SECURITY_PATH)}
 						/>
 					</div>
 					<p className="px-(--spacing-block-inline) text-muted-foreground text-sm">

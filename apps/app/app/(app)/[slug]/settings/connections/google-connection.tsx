@@ -37,7 +37,7 @@ import { StatusIndicator } from "@crm/ui/components/status-indicator";
 import { Switch } from "@crm/ui/components/switch";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { toast } from "sonner";
 import { LocalRelativeTime } from "@/components/local-date-time";
 import { useErrorMessage, useT } from "@/lib/i18n/client";
@@ -111,9 +111,11 @@ function explain(error: string) {
 function ConnectGoogle({
 	slug,
 	connectError,
+	access,
 }: {
 	slug: string;
 	connectError?: string;
+	access?: ReactNode;
 }) {
 	const t = useT();
 	const trpc = useTRPC();
@@ -188,6 +190,8 @@ function ConnectGoogle({
 					disabled={pending}
 					onChange={setHistory}
 				/>
+
+				{access}
 			</CardContent>
 		</Card>
 	);
@@ -197,10 +201,12 @@ export function GoogleConnection({
 	slug,
 	connectError,
 	reconnected = false,
+	access,
 }: {
 	slug: string;
 	connectError?: string;
 	reconnected?: boolean;
+	access?: ReactNode;
 }) {
 	const t = useT();
 	const errorMessage = useErrorMessage();
@@ -309,7 +315,11 @@ export function GoogleConnection({
 	if (!linked)
 		return (
 			<>
-				<ConnectGoogle slug={slug} connectError={connectError} />
+				<ConnectGoogle
+					slug={slug}
+					connectError={connectError}
+					access={access}
+				/>
 				<OAuthAppCard provider="google" />
 			</>
 		);

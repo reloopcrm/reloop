@@ -188,6 +188,29 @@ consent prompt, never "sign out and back in".
   refused consent shows the "did not finish connecting" alert on the connected
   card as well as on the Connect card.
 
+## Every place that asks for a mailbox says what the access is
+
+A stranger decides at the connect button, so the facts stand beside it.
+`MailboxAccess` (`apps/app/components/mailbox-access.tsx`) renders the block and
+`apps/app/lib/mailbox-access.ts` holds every line, one list per provider and one
+for a prompt that names none. The empty state on Overview and Win back, the
+Google and Microsoft connect cards, the IMAP page and its sheet, and
+`/grant-access` all render it. A new connect prompt renders it too.
+
+- **A line states what the code does, and nothing more.** Google and Microsoft
+  enforce read only through the scope, so those lists say "cannot". IMAP holds a
+  full password, so its list says "never" and names the app password.
+- **Disconnect and delete are two actions.** Revoke keeps what is already filed.
+  Google is revoked at Google, Microsoft tokens are only deleted here, and the
+  delete button exists only while the mailbox is connected. The lines say so.
+- **The server page builds the link.** The block takes `securityHref` from
+  `marketingUrl(SECURITY_PATH)`, because the public site and the app can live on
+  two hosts.
+- **`/security` links into the source.** `apps/app/lib/security-sources.ts` names
+  the file, the line and the text that line holds, and
+  `apps/app/test/security-sources.spec.ts` fails when a line moves. Fix the line
+  number, never the claim.
+
 ## A webhook is the connection with no vendor
 
 Settings → Connections → Webhooks sends the six events in `@crm/db/crm-events`

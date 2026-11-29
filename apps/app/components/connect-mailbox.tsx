@@ -15,10 +15,12 @@ import { useT } from "@/lib/i18n/client";
 export function ConnectMailbox({
 	connected,
 	href,
+	access,
 	children,
 }: {
 	connected: boolean;
 	href: string;
+	access?: ReactNode;
 	children?: ReactNode;
 }) {
 	const t = useT();
@@ -41,6 +43,7 @@ export function ConnectMailbox({
 				</Button>
 				{children}
 			</EmptyContent>
+			{access ? <EmptyContent>{access}</EmptyContent> : null}
 		</Empty>
 	);
 }

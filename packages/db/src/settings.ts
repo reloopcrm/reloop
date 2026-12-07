@@ -19,57 +19,69 @@ export type AgentProvider = (typeof AGENT_PROVIDERS)[number];
 
 export const AGENT_PROVIDER_DEFAULTS = {
 	openrouter: { model: "openai/gpt-6-luna", contextWindowTokens: 200_000 },
-	chatgpt: { model: "gpt-6.1-sol", contextWindowTokens: 200_000 },
-	openai: { model: "gpt-5.6-terra", contextWindowTokens: 400_000 },
-	anthropic: { model: "claude-haiku-4-5", contextWindowTokens: 200_000 },
+	chatgpt: { model: "gpt-6.2-sol", contextWindowTokens: 200_000 },
+	openai: { model: "gpt-6.1-terra", contextWindowTokens: 400_000 },
+	anthropic: { model: "claude-haiku-5-5", contextWindowTokens: 200_000 },
 } as const;
 
 export const AGENT_MODEL_OPTIONS = {
 	openrouter: [
 		{ id: "openai/gpt-6-luna", label: "GPT-6 Luna", note: "Cheapest" },
-		{ id: "openai/gpt-5.6-terra", label: "GPT-5.6 Terra", note: "Recommended" },
-		{ id: "openai/gpt-6.1-sol", label: "GPT-6.1 Sol", note: "Stronger" },
-		{ id: "anthropic/claude-sonnet-5", label: "Claude Sonnet 5", note: "" },
+		{ id: "openai/gpt-6.1-terra", label: "GPT-6.1 Terra", note: "Recommended" },
+		{ id: "openai/gpt-6.2-sol", label: "GPT-6.2 Sol", note: "Stronger" },
+		{ id: "anthropic/claude-sonnet-5.5", label: "Claude Sonnet 5.5", note: "" },
 	],
 	chatgpt: [
-		{
-			id: "gpt-6-astra",
-			label: "GPT-6 Astra",
-			note: "Strongest, 6 s per read",
-		},
-		{ id: "gpt-6.1-sol", label: "GPT-6.1 Sol", note: "Recommended" },
+		{ id: "gpt-6.2-astra", label: "GPT-6.2 Astra", note: "Strongest" },
+		{ id: "gpt-6.2-sol", label: "GPT-6.2 Sol", note: "Recommended" },
 		{ id: "gpt-6-luna", label: "GPT-6 Luna", note: "Cheapest" },
 	],
 	openai: [
-		{ id: "gpt-5.6-luna", label: "GPT-5.6 Luna", note: "Cheapest" },
-		{ id: "gpt-5.6-terra", label: "GPT-5.6 Terra", note: "Recommended" },
-		{ id: "gpt-5.6-sol", label: "GPT-5.6 Sol", note: "Stronger" },
-		{ id: "gpt-5.5", label: "GPT-5.5", note: "" },
+		{ id: "gpt-6-luna", label: "GPT-6 Luna", note: "Cheapest" },
+		{ id: "gpt-6.1-terra", label: "GPT-6.1 Terra", note: "Recommended" },
+		{ id: "gpt-6.2-sol", label: "GPT-6.2 Sol", note: "Stronger" },
+		{ id: "gpt-6.2-astra", label: "GPT-6.2 Astra", note: "Strongest" },
 	],
 	anthropic: [
-		{ id: "claude-haiku-4-5", label: "Claude Haiku 4.5", note: "Cheap" },
-		{ id: "claude-sonnet-5", label: "Claude Sonnet 5", note: "" },
-		{ id: "claude-opus-5", label: "Claude Opus 5", note: "" },
+		{ id: "claude-haiku-5-5", label: "Claude Haiku 5.5", note: "Cheap" },
+		{ id: "claude-sonnet-5-5", label: "Claude Sonnet 5.5", note: "" },
+		{ id: "claude-opus-5-5", label: "Claude Opus 5.5", note: "" },
+		{ id: "claude-fable-5-2", label: "Claude Fable 5.2", note: "Strongest" },
 	],
 } as const;
 
 export const AGENT_READING_DEFAULT = {
 	openrouter: "openai/gpt-6-luna",
 	chatgpt: "gpt-6-luna",
-	openai: "gpt-5.6-terra",
-	anthropic: "claude-haiku-4-5",
+	openai: "gpt-6.1-terra",
+	anthropic: "claude-haiku-5-5",
 } as const;
 
 export const AGENT_DRAFT_DEFAULT = {
-	openrouter: "openai/gpt-6.1-sol",
-	chatgpt: "gpt-6.1-sol",
-	openai: "gpt-5.6-sol",
-	anthropic: "claude-sonnet-5",
+	openrouter: "openai/gpt-6.2-sol",
+	chatgpt: "gpt-6.2-sol",
+	openai: "gpt-6.2-sol",
+	anthropic: "claude-sonnet-5-5",
 } as const;
 
 export const AGENT_MODEL_SUCCESSORS = {
-	"gpt-6-sol": "gpt-6.1-sol",
-	"openai/gpt-6-sol": "openai/gpt-6.1-sol",
+	"gpt-6-sol": "gpt-6.2-sol",
+	"gpt-6.1-sol": "gpt-6.2-sol",
+	"gpt-6-astra": "gpt-6.2-astra",
+	"gpt-5.6-luna": "gpt-6-luna",
+	"gpt-5.6-terra": "gpt-6.1-terra",
+	"gpt-5.6-sol": "gpt-6.2-sol",
+	"gpt-5.5": "gpt-6.2-sol",
+	"openai/gpt-6-sol": "openai/gpt-6.2-sol",
+	"openai/gpt-6.1-sol": "openai/gpt-6.2-sol",
+	"openai/gpt-5.6-luna": "openai/gpt-6-luna",
+	"openai/gpt-5.6-terra": "openai/gpt-6.1-terra",
+	"openai/gpt-5.6-sol": "openai/gpt-6.2-sol",
+	"openai/gpt-5.5": "openai/gpt-6.2-sol",
+	"claude-haiku-4-5": "claude-haiku-5-5",
+	"claude-sonnet-5": "claude-sonnet-5-5",
+	"claude-opus-5": "claude-opus-5-5",
+	"anthropic/claude-sonnet-5": "anthropic/claude-sonnet-5.5",
 } as const satisfies Record<string, string>;
 
 function storedModel(value: string | null | undefined): string | null {
@@ -141,9 +153,10 @@ export async function readAgentProvider(db: Db): Promise<AgentProviderSetting> {
 			storedModel(row?.agentChatgptModel) ??
 			AGENT_PROVIDER_DEFAULTS.chatgpt.model,
 		openaiModel:
-			row?.agentOpenaiModel?.trim() || AGENT_PROVIDER_DEFAULTS.openai.model,
+			storedModel(row?.agentOpenaiModel) ??
+			AGENT_PROVIDER_DEFAULTS.openai.model,
 		anthropicModel:
-			row?.agentAnthropicModel?.trim() ||
+			storedModel(row?.agentAnthropicModel) ??
 			AGENT_PROVIDER_DEFAULTS.anthropic.model,
 		openrouterKey: row?.agentOpenrouterKey?.trim() || null,
 		openaiKey: row?.agentOpenaiKey?.trim() || null,
@@ -191,7 +204,9 @@ function chosenAfresh(
 	chosen: string | null | undefined,
 	stored: string | null,
 ): string | null {
-	return chosen === undefined || chosen === stored ? null : chosen;
+	return chosen === undefined || storedModel(chosen) === storedModel(stored)
+		? null
+		: chosen;
 }
 
 export function modelsAfterSwitch(

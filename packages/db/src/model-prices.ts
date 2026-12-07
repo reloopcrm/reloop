@@ -6,6 +6,9 @@ export type ModelPrice = {
 };
 
 export const MODEL_PRICES = {
+	"gpt-6.2-astra": { input: 8, cacheRead: 0.4, cacheWrite: 10, output: 40 },
+	"gpt-6.2-sol": { input: 2, cacheRead: 0.1, cacheWrite: 2.5, output: 10 },
+	"gpt-6.1-terra": { input: 1, cacheRead: 0.05, cacheWrite: 1.25, output: 5 },
 	"gpt-6-astra": { input: 10, cacheRead: 1, cacheWrite: 12.5, output: 50 },
 	"gpt-6.1-sol": { input: 2, cacheRead: 0.1, cacheWrite: 2.5, output: 10 },
 	"gpt-6-sol": { input: 2, cacheRead: 0.2, cacheWrite: 2.5, output: 10 },
@@ -24,6 +27,20 @@ export const MODEL_PRICES = {
 		output: 1.2,
 	},
 	"gpt-5.5": { input: 5, cacheRead: 0.5, cacheWrite: null, output: 30 },
+	"claude-fable-5-2": { input: 8, cacheRead: 0.2, cacheWrite: 10, output: 40 },
+	"claude-opus-5-5": { input: 4, cacheRead: 0.2, cacheWrite: 5, output: 20 },
+	"claude-sonnet-5-5": {
+		input: 2,
+		cacheRead: 0.1,
+		cacheWrite: 2.5,
+		output: 10,
+	},
+	"claude-haiku-5-5": {
+		input: 0.1,
+		cacheRead: 0.01,
+		cacheWrite: 0.125,
+		output: 0.5,
+	},
 	"claude-opus-5": { input: 5, cacheRead: 0.5, cacheWrite: 6.25, output: 25 },
 	"claude-sonnet-5": { input: 2, cacheRead: 0.2, cacheWrite: 2.5, output: 10 },
 	"claude-haiku-4-5": { input: 1, cacheRead: 0.1, cacheWrite: 1.25, output: 5 },
@@ -44,11 +61,16 @@ function isPricedModel(name: string): name is keyof typeof MODEL_PRICES {
 	return Object.hasOwn(MODEL_PRICES, name);
 }
 
+function apiSpelling(bare: string): string {
+	return bare.startsWith("claude-") ? bare.replaceAll(".", "-") : bare;
+}
+
 export function priceOf(model: string): ModelPrice | null {
 	if (isPricedModel(model)) return MODEL_PRICES[model];
 
-	const bare = model.includes("/") ? model.slice(model.indexOf("/") + 1) : null;
-	return bare && isPricedModel(bare) ? MODEL_PRICES[bare] : null;
+	if (!model.includes("/")) return null;
+	const bare = apiSpelling(model.slice(model.indexOf("/") + 1));
+	return isPricedModel(bare) ? MODEL_PRICES[bare] : null;
 }
 
 export function costOf(model: string, tokens: TokenCount): number | null {

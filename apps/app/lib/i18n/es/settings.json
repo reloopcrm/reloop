@@ -147,7 +147,7 @@
 	"Saved. The agent uses it from its next model call.": "Guardado. El agente lo usa desde su siguiente llamada al modelo.",
 	"Model": "Modelo",
 	"Other model name…": "Otro nombre de modelo…",
-	"Strongest, 6 s per read": "El más potente, 6 s por lectura",
+	"Strongest": "El más potente",
 	"6 s per read": "6 s por lectura",
 	"Fast, 3 s per read": "Rápido, 3 s por lectura",
 	"Cheap": "Barato",

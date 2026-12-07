@@ -147,7 +147,7 @@
 	"Saved. The agent uses it from its next model call.": "Kaydedildi. Agent bunu sıradaki model çağrısından itibaren kullanır.",
 	"Model": "Model",
 	"Other model name…": "Başka model adı…",
-	"Strongest, 6 s per read": "En güçlü, okuma başına 6 sn",
+	"Strongest": "En güçlü",
 	"6 s per read": "Okuma başına 6 sn",
 	"Fast, 3 s per read": "Hızlı, okuma başına 3 sn",
 	"Cheap": "Ucuz",

@@ -77,18 +77,18 @@ describe("the OpenRouter model", () => {
 	it("returns the chosen model", async () => {
 		await writeAgentProvider(db, {
 			provider: "openrouter",
-			openrouterModel: "anthropic/claude-sonnet-5",
+			openrouterModel: "anthropic/claude-sonnet-5.5",
 		});
 
 		expect(chatModelFor(await readAgentProvider(db)).id).toBe(
-			"anthropic/claude-sonnet-5",
+			"anthropic/claude-sonnet-5.5",
 		);
 	});
 
 	it("goes back to the default when the choice is cleared", async () => {
 		await writeAgentProvider(db, {
 			provider: "openrouter",
-			openrouterModel: "anthropic/claude-sonnet-5",
+			openrouterModel: "anthropic/claude-sonnet-5.5",
 		});
 		await writeAgentProvider(db, {
 			provider: "openrouter",

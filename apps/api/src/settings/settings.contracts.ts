@@ -41,7 +41,7 @@ const openrouterModelName = z
 
 const modelName = openrouterModelName.refine(
 	(value) => !value.includes("/"),
-	"Name the model without a provider prefix, for example gpt-5.5-mini.",
+	"Name the model without a provider prefix, for example gpt-6.2-sol.",
 );
 
 const apiKeyInput = z

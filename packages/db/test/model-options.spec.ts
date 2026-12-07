@@ -11,10 +11,20 @@ import {
 } from "../src/settings";
 
 const PRICED = new Set([
+	"gpt-6.2-astra",
+	"gpt-6.2-sol",
+	"gpt-6.1-terra",
+	"gpt-6-luna",
+	"claude-fable-5-2",
+	"claude-opus-5-5",
+	"claude-sonnet-5-5",
+	"claude-haiku-5-5",
+]);
+
+const RETIRED = [
 	"gpt-6-astra",
 	"gpt-6.1-sol",
 	"gpt-6-sol",
-	"gpt-6-luna",
 	"gpt-5.6-sol",
 	"gpt-5.6-terra",
 	"gpt-5.6-luna",
@@ -22,7 +32,11 @@ const PRICED = new Set([
 	"claude-opus-5",
 	"claude-sonnet-5",
 	"claude-haiku-4-5",
-]);
+	"openai/gpt-6.1-sol",
+	"openai/gpt-6-sol",
+	"openai/gpt-5.6-terra",
+	"anthropic/claude-sonnet-5",
+];
 
 const TIERS = ["chatgpt", "openai", "anthropic"] as const;
 
@@ -74,8 +88,8 @@ describe("every default", () => {
 	});
 
 	it("never makes the dearest model the one a new install starts on", () => {
-		expect(AGENT_PROVIDER_DEFAULTS.chatgpt.model).not.toBe("gpt-6-astra");
-		expect(AGENT_READING_DEFAULT.chatgpt).not.toBe("gpt-6-astra");
+		expect(AGENT_PROVIDER_DEFAULTS.chatgpt.model).not.toBe("gpt-6.2-astra");
+		expect(AGENT_READING_DEFAULT.chatgpt).not.toBe("gpt-6.2-astra");
 	});
 });
 
@@ -83,21 +97,58 @@ describe("a model stored before its successor", () => {
 	const dbWith = (row: Record<string, string | null>) =>
 		({ appSetting: { findUnique: async () => row } }) as unknown as Db;
 
-	it("reads GPT-6 Sol as GPT-6.1 Sol", async () => {
+	it("reads every retired model in all six columns as its successor", async () => {
 		const setting = await readAgentProvider(
 			dbWith({
 				agentProvider: "openrouter",
-				agentOpenrouterModel: "openai/gpt-6-sol",
-				agentChatgptModel: " gpt-6-sol ",
-				agentReadingModel: "openai/gpt-6-luna",
-				agentDraftModel: "openai/gpt-6-sol",
+				agentOpenrouterModel: "openai/gpt-6.1-sol",
+				agentChatgptModel: " gpt-6-astra ",
+				agentOpenaiModel: "gpt-5.6-terra",
+				agentAnthropicModel: "claude-haiku-4-5",
+				agentReadingModel: "openai/gpt-5.6-terra",
+				agentDraftModel: "anthropic/claude-sonnet-5",
 			}),
 		);
 
-		expect(setting.openrouterModel).toBe("openai/gpt-6.1-sol");
-		expect(setting.chatgptModel).toBe("gpt-6.1-sol");
-		expect(setting.readingModel).toBe("openai/gpt-6-luna");
-		expect(setting.draftModel).toBe("openai/gpt-6.1-sol");
+		expect(setting.openrouterModel).toBe("openai/gpt-6.2-sol");
+		expect(setting.chatgptModel).toBe("gpt-6.2-astra");
+		expect(setting.openaiModel).toBe("gpt-6.1-terra");
+		expect(setting.anthropicModel).toBe("claude-haiku-5-5");
+		expect(setting.readingModel).toBe("openai/gpt-6.1-terra");
+		expect(setting.draftModel).toBe("anthropic/claude-sonnet-5.5");
+	});
+
+	it("keeps a current model as it is", async () => {
+		const setting = await readAgentProvider(
+			dbWith({
+				agentProvider: "anthropic",
+				agentAnthropicModel: "claude-opus-5-5",
+				agentReadingModel: "claude-haiku-5-5",
+				agentDraftModel: null,
+			}),
+		);
+
+		expect(setting.anthropicModel).toBe("claude-opus-5-5");
+		expect(setting.readingModel).toBe("claude-haiku-5-5");
+		expect(setting.draftModel).toBeNull();
+	});
+
+	it("moves every retired model to one the settings offer", () => {
+		const offered: string[] = Object.values(AGENT_MODEL_OPTIONS)
+			.flat()
+			.map((option) => option.id);
+		const successors: Record<string, string> = AGENT_MODEL_SUCCESSORS;
+
+		for (const old of RETIRED) {
+			expect(offered).not.toContain(old);
+			expect(offered).toContain(successors[old]);
+		}
+	});
+
+	it("never names a successor that is itself retired", () => {
+		for (const next of Object.values(AGENT_MODEL_SUCCESSORS)) {
+			expect(Object.hasOwn(AGENT_MODEL_SUCCESSORS, next)).toBe(false);
+		}
 	});
 
 	it("names only successors the settings offer and price", () => {

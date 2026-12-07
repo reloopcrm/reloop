@@ -147,7 +147,7 @@
 	"Saved. The agent uses it from its next model call.": "已保存。智能体从下一次模型调用开始使用。",
 	"Model": "模型",
 	"Other model name…": "其他模型名称…",
-	"Strongest, 6 s per read": "最强，每次读取 6 秒",
+	"Strongest": "最强",
 	"6 s per read": "每次读取 6 秒",
 	"Fast, 3 s per read": "快，每次读取 3 秒",
 	"Cheap": "便宜",

@@ -42,6 +42,10 @@ model: cheap, fast, tool-using, and on the local price list so spend rows carry 
   is unchanged from the old provider goes back to the new provider's default, a model
   named for the new provider stays. The migration that maps the retired `gateway`
   value to `openrouter` resets both the same way.
+- **A retired model moves to its successor on read.** `AGENT_MODEL_SUCCESSORS` maps
+  every id the settings once offered, bare and with its OpenRouter prefix, to the id
+  that replaced it. `readAgentProvider` applies it to all six model columns, so a
+  workspace moves without a migration. A successor is never itself a key.
 - **`lib/model.ts` always sends `modelContextWindowTokens`**; eve never inherits it.
 - **A failed read logs and keeps the compiled fallback.** Never throws.
 - **Not a frontier model, deliberately**: refusing wrong answers is enforced by the

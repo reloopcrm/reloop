@@ -35,6 +35,13 @@ describe("the price list", () => {
 		);
 	});
 
+	it("reads an OpenRouter Claude name written with a dot", () => {
+		expect(priceOf("anthropic/claude-sonnet-5.5")).toEqual(
+			MODEL_PRICES["claude-sonnet-5-5"],
+		);
+		expect(priceOf("claude-sonnet-5.5")).toBeNull();
+	});
+
 	it("knows nothing about a model that is not on the list", () => {
 		expect(priceOf("z-ai/glm-5.3-flash")).toBeNull();
 		expect(costOf("z-ai/glm-5.3-flash", tokens())).toBeNull();

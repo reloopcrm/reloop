@@ -147,7 +147,7 @@
 	"Saved. The agent uses it from its next model call.": "Enregistré. L'agent l'utilise dès son prochain appel au modèle.",
 	"Model": "Modèle",
 	"Other model name…": "Autre nom de modèle…",
-	"Strongest, 6 s per read": "Le plus puissant, 6 s par passage",
+	"Strongest": "Le plus puissant",
 	"6 s per read": "6 s par passage",
 	"Fast, 3 s per read": "Rapide, 3 s par passage",
 	"Cheap": "Économique",

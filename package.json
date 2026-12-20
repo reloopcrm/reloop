@@ -49,17 +49,17 @@
 	"overrides": {
 		"@xmldom/xmldom": "0.8.15",
 		"deepmerge-ts": "8.0.2",
-		"dompurify": "3.4.15",
+		"dompurify": "3.5.0",
 		"drizzle-orm": "0.45.2",
-		"fast-uri": "3.1.6",
-		"hono": "4.13.7",
+		"fast-uri": "3.1.9",
+		"hono": "4.13.16",
 		"lodash": "4.18.1",
 		"mermaid": "11.16.1",
-		"multer": "2.3.0",
+		"multer": "2.5.0",
 		"mysql2": "3.24.4",
 		"nanoid": "3.3.18",
 		"postcss": "8.5.28",
-		"sharp": "0.35.4",
-		"qs": "6.16.0"
+		"sharp": "0.35.5",
+		"qs": "6.16.1"
 	}
 }

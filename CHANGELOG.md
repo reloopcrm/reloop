@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.24.0](https://github.com/reloopcrm/reloop/compare/v0.23.0...v0.24.0) (2026-12-21)
+
+
+### Features
+
+* **agent:** newest OpenAI and Claude models ([#21](https://github.com/reloopcrm/reloop/issues/21)) ([ab26771](https://github.com/reloopcrm/reloop/commit/ab26771ab68a79a09fd510c27b839fcf802d8534))
+
+
+### Fixes
+
+* **deps:** security updates for next, the MCP SDK and transitive packages ([#23](https://github.com/reloopcrm/reloop/issues/23)) ([04524cd](https://github.com/reloopcrm/reloop/commit/04524cd4de888221e926f303d77b02d631ee5a86))
+
 ## [0.23.0](https://github.com/reloopcrm/reloop/compare/v0.22.0...v0.23.0) (2026-11-29)
 
 
